@@ -4,7 +4,12 @@ const axios = require("axios");
 const dotenv = require("dotenv").config();
 const app = express();
 
-app.use(cors());
+// app.use(cors());
+app.use(
+  cors({
+    origin: ["https://comics-marv.netlify.app", "http://localhost:5173"],
+  }),
+);
 app.use(express());
 
 // console.log(process.env); ok API
@@ -90,5 +95,5 @@ app.all(/.*/, (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log("Server is started🦸");
+  console.log(`Server is started 🦸 a port ${PORT}`);
 });
