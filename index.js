@@ -1,24 +1,36 @@
+// Les imports
 const express = require("express");
 const cors = require("cors");
 const axios = require("axios");
 const dotenv = require("dotenv").config();
+const KEY_MARVEL = process.env.MARVEL_API_KEY;
+
+// Création du serveur
 const app = express();
 
-// app.use(cors());
+// Les Middlewares
 app.use(
   cors({
     origin: ["https://comics-marv.netlify.app", "http://localhost:5173"],
   }),
 );
-app.use(express());
+app.use(express.json());
 
-// console.log(process.env); ok API
-const KEY_MARVEL = process.env.MARVEL_API_KEY;
-
+// Route de test
 app.get("/", async (req, res) => {
   try {
-    return res.status(200).json("coucou");
+    return res.status(200).json({ message: "Marvel server is running" });
   } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+});
+
+// Affiche l'accueil
+app.get("/homePage", async (req, res) => {
+  try {
+    return res.status(200).json("Bienvenue sur la route d'accueil");
+  } catch (error) {
+    console.log("Clé Marvel :", KEY_MARVEL); // si ça affiche undefined, le .env n'est pas lu
     return res.status(500).json({ message: error.message });
   }
 });
@@ -32,6 +44,8 @@ app.get("/characters", async (req, res) => {
     );
     return res.status(200).json(response.data);
   } catch (error) {
+    console.log("Clé Marvel :", KEY_MARVEL); // si ça affiche undefined, le .env n'est pas lu
+    console.log(error.response?.data); // le vrai message d'erreur de l'API du Réacteur
     return res.status(500).json({ message: error.message });
   }
 });
@@ -39,12 +53,12 @@ app.get("/characters", async (req, res) => {
 app.get("/character/:characterId", async (req, res) => {
   try {
     // console.log(req.params);
-
     const response = await axios.get(
       `https://lereacteur-marvel-api.herokuapp.com/character/${req.params.characterId}?apiKey=${KEY_MARVEL}`,
     );
     return res.status(200).json(response.data);
   } catch (error) {
+    console.log(error.response?.data);
     return res.status(500).json({ message: error.message });
   }
 });
@@ -57,7 +71,8 @@ app.get("/comics", async (req, res) => {
     );
     return res.status(200).json(response.data);
   } catch (error) {
-    console.log("Erreur:", error.message);
+    console.log(error.response?.data);
+
     return res.status(500).json({ message: error.message });
   }
 });
@@ -72,6 +87,7 @@ app.get("/comics/:characterId", async (req, res) => {
     );
     return res.status(200).json(response.data);
   } catch (error) {
+    console.log(error.response?.data);
     return res.status(500).json({ message: error.message });
   }
 });
@@ -85,6 +101,7 @@ app.get("/comic/:comicId", async (req, res) => {
     );
     return res.status(200).json(response.data);
   } catch (error) {
+    console.log(error.response?.data); // le vrai message d'erreur de l'API du Réacteur
     return res.status(500).json({ message: error.message });
   }
 });
