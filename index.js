@@ -11,7 +11,7 @@ const app = express();
 // Les Middlewares
 app.use(
   cors({
-    origin: ["https://comics-marv.netlify.app", "http://localhost:5173"],
+    origin: ["https://exo-levram.netlify.app", "http://localhost:5173"],
   }),
 );
 app.use(express.json());
